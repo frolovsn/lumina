@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA - Next-Level Business Promotion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(248, 250, 252, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #475569;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #3b82f6;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+        }
+
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #0f172a;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        @keyframes floatDesktop {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(calc(-50% - 15px)) translateX(10px); }
+        }
+
+        @keyframes floatMobile {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-15px) translateX(10px); }
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: 50%;
+            height: 80%;
+            z-index: 1;
+            opacity: 0.9;
+            border-radius: 24px;
+            overflow: hidden;
+            animation: floatDesktop 6s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 3rem;
+            background-color: #f8fafc;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 480px;
+        }
+
+        .service-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+            position: relative;
+            opacity: 1;
+            transform: none;
+        }
+
+        .service-card:hover {
+            flex: 3;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .service-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.5;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover .service-image {
+            opacity: 0.85;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 800;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.1s;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .service-card:hover p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #3b82f6;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .service-card:hover .service-link {
+            opacity: 1;
+            transform: translateY(0);
+            gap: 0.8rem;
+        }
+
+        /* Values Section - Fan Animation */
+        .values-section {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+
+        .values-title {
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            padding-top: 15vh;
+        }
+
+        .values-cards-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .value-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 320px;
+            height: 420px;
+            margin-left: -160px;
+            margin-top: -210px;
+            will-change: transform, opacity;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .value-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .value-card-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .value-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .value-card:hover .value-card-image img {
+            transform: scale(1.05);
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        /* Cases Section */
+        .cases {
+            padding: 6rem 3rem;
+            background-color: #f8fafc;
+        }
+
+        .cases-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .case-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .case-card:hover .case-image img {
+            transform: scale(1.05);
+        }
+
+        .case-tags {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .case-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .case-content {
+            padding: 1.5rem;
+        }
+
+        .case-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+        }
+
+        .case-content p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .case-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #3b82f6;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 0;
+        }
+
+        /* Clients Section */
+        .clients {
+            padding: 4rem 3rem;
+            background: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .clients-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .clients-subtitle {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .clients-track {
+            display: flex;
+            gap: 3rem;
+            animation: scroll 20s linear infinite;
+            width: max-content;
+        }
+
+        .client-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 3rem;
+            background-color: #f8fafc;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .contact-info h2 span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-info > p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .contact-item-text h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item-text p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-check input {
+            margin-top: 0.25rem;
+        }
+
+        .form-check label {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .form-check a {
+            color: #3b82f6;
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .footer-bottom a {
+            font-size: 0.85rem;
+            color: #64748b;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 250px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header .modal-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            background: rgba(59, 130, 246, 0.1);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .modal-body p {
+            font-size: 1rem;
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .modal-body li {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1023px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+            
+            nav {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                position: relative;
+                width: 100%;
+                height: 300px;
+                top: auto;
+                right: auto;
+                margin-top: 2rem;
+                animation: floatMobile 6s ease-in-out infinite;
+            }
+
+            .services-grid {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .service-card {
+                height: 200px;
+            }
+
+            .service-card:hover {
+                flex: 1;
+                height: auto;
+            }
+
+            .service-card p, .service-card:hover p {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .service-link, .service-card:hover .service-link {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .services, .cases, .contact {
+                padding: 4rem 1.5rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-card {
+                width: 280px;
+                height: 360px;
+                margin-left: -140px;
+                margin-top: -180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LUMINA</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#values">Values</a>
+            <a href="#cases">Cases</a>
+            <a href="#contacts">Contacts</a>
+        </nav>
+        <div style="display: flex; gap: 1rem;">
+            <a href="#contacts" class="btn btn-outline">Subscribe</a>
+            <a href="#contacts" class="btn btn-primary">Contact Us</a>
+        </div>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-subtitle">Digital Innovation Laboratory</div>
+            <h1 class="hero-title">Next-Level <span>Business Promotion</span></h1>
+            <p class="hero-desc">We develop interactive solutions for brand promotion and create creative projects using digital and multimedia technologies.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services</a>
+                <a href="#cases" class="btn btn-outline">View Cases</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/108f43c9e-d5d9-4a3f-9288-a8102412ba50.png" alt="Digital Innovation">
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-subtitle">Discover our approach</div>
+            <h2 class="section-title">Our Technologies</h2>
+            <p class="section-desc">Hover over each card to explore our cutting-edge digital solutions</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-service="3d">
+                <div class="service-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/12eae7a56-1f9b-4c23-be5a-1b298dff18c6.png" alt="3D Modeling">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">3D</div>
+                    <h3>3D Modeling</h3>
+                    <p>Three-dimensional models with animation bring ideas to life in a captivating format. From detailed prototypes to virtual tours.</p>
+                    <button class="service-link" onclick="openModal('3d')">Learn more →</button>
+                </div>
+            </div>
+            <div class="service-card" data-service="ar">
+                <div class="service-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/13ffa166b-72a3-4c26-9e90-675ea1962af8.png" alt="Augmented Reality">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">AR</div>
+                    <h3>Augmented Reality</h3>
+                    <p>AR and VR technologies create a new world around the client. Objects gain an interactive layer for real-time interaction.</p>
+                    <button class="service-link" onclick="openModal('ar')">Learn more →</button>
+                </div>
+            </div>
+            <div class="service-card" data-service="cgi">
+                <div class="service-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/1418510f7-0256-45c9-92d0-02f429bc44c3.png" alt="CGI & VFX">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">CGI</div>
+                    <h3>CGI & VFX Video</h3>
+                    <p>Computer graphics blend reality and fantasy, leaving a vivid impression. One of the most effective tools for product presentation.</p>
+                    <button class="service-link" onclick="openModal('cgi')">Learn more →</button>
+                </div>
+            </div>
+            <div class="service-card" data-service="ai">
+                <div class="service-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/15f697ae5-4fad-9d96-b2db-2ee186a03646.png" alt="Artificial Intelligence">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">AI</div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>AI in comprehensive digital solutions creates engaging scenarios that adapt to user actions and provide useful information.</p>
+                    <button class="service-link" onclick="openModal('ai')">Learn more →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section" id="values">
+        <div class="values-title" id="valuesTitle">
+            <div class="section-subtitle">Our Values</div>
+            <h2 class="section-title">Helping partners reach a new level</h2>
+            <p class="section-desc">Helping partners reach a new level of communication with their clients</p>
+        </div>
+        <div class="values-cards-wrapper">
+            <div class="value-card" id="valueCard1" onclick="openValueModal('synergy')">
+                <div class="value-card-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/1f13ecf5a-7dad-431b-a99f-dd4fd7901acc.png" alt="Synergy">
+                </div>
+                <h3>Synergy</h3>
+                <p>Balance between technology, ideas, creativity, and marketing</p>
+            </div>
+            <div class="value-card" id="valueCard2" onclick="openValueModal('transparency')">
+                <div class="value-card-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/166d62e67-3183-4629-b5a5-11051543f75d.png" alt="Transparency">
+                </div>
+                <h3>Transparency</h3>
+                <p>Open and honest dialogue with our partners</p>
+            </div>
+            <div class="value-card" id="valueCard3" onclick="openValueModal('art')">
+                <div class="value-card-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/1d6317e23-eb99-4930-a3ab-e5f75982a1ff.png" alt="Art in Everything">
+                </div>
+                <h3>Art in Everything</h3>
+                <p>Creative freedom to find aesthetic and harmonious solutions</p>
+            </div>
+            <div class="value-card" id="valueCard4" onclick="openValueModal('innovations')">
+                <div class="value-card-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/100cb0fbc-7f90-4362-b5ea-6544608e0cfd.png" alt="Innovations">
+                </div>
+                <h3>Innovations</h3>
+                <p>Continuous search for new technologies and unconventional solutions</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cases" id="cases">
+        <div class="section-header">
+            <div class="section-subtitle">Scroll to explore</div>
+            <h2 class="section-title">Featured Cases</h2>
+            <p class="section-desc">Explore our portfolio of innovative digital projects</p>
+        </div>
+        <div class="cases-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="ar">AR</button>
+            <button class="filter-btn" data-filter="3d">3D</button>
+            <button class="filter-btn" data-filter="cgi">CGI/VFX</button>
+            <button class="filter-btn" data-filter="web">WEB</button>
+            <button class="filter-btn" data-filter="ai">AI</button>
+        </div>
+        <div class="cases-grid">
+            <div class="case-card" data-case="summit" data-tags="ar" onclick="openCaseModal('summit')">
+                <div class="case-image">
+                    <img src="https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/118a890e0-45df-49f9-bb32-8ab8ad439cb0.png" alt="Global Summit AR">
+                    <div class="case-tags">
+                        <span class="case-tag">AR</span>
+                    </div>
+                </div>
+                <div class="case-content">
+                    <h3>Global Summit: My Focus AR App</h3>
+                    <p>First introduced at the Global Economic Forum 2025. Guests could quickly select booths by topic and create their own visit plan.</p>
+                    <button class="case-link">View case →</button>
+                </div>
+            </div>
+            <div class="case-card" data-case="urban" data-tags="ar,cgi" onclick="openCaseModal('urban')">
+                <div class="case-image">
+                    <img src="https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/18235df27-865f-4953-b199-239e67de61f6.png" alt="URBAN Magazine">
+                    <div class="case-tags">
+                        <span class="case-tag">AR</span>
+                        <span class="case-tag">CGI</span>
+                    </div>
+                </div>
+                <div class="case-content">
+                    <h3>URBAN Magazine Interactive Cover</h3>
+                    <p>A unique solution for a magazine cover. Readers can "bring it to life" with their smartphones using digital technologies.</p>
+                    <button class="case-link">View case →</button>
+                </div>
+            </div>
+            <div class="case-card" data-case="regions" data-tags="ar,web" onclick="openCaseModal('regions')">
+                <div class="case-image">
+                    <img src="https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1733dcb26-f1b0-464d-9d77-cd561328c002.png" alt="Global Regions Collection">
+                    <div class="case-tags">
+                        <span class="case-tag">AR</span>
+                        <span class="case-tag">WEB</span>
+                    </div>
+                </div>
+                <div class="case-content">
+                    <h3>Limited Edition 'Global Regions' Collection</h3>
+                    <p>A unique line of souvenirs created in collaboration with leading manufacturers, synonymous with craftsmanship.</p>
+                    <button class="case-link">View case →</button>
+                </div>
+            </div>
+            <div class="case-card" data-case="bird" data-tags="ar,3d" onclick="openCaseModal('bird')">
+                <div class="case-image">
+                    <img src="https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1464b02c7-7533-46d3-b3a1-9c36f9794d39.png" alt="Paper Bird AR">
+                    <div class="case-tags">
+                        <span class="case-tag">AR</span>
+                        <span class="case-tag">3D</span>
+                    </div>
+                </div>
+                <div class="case-content">
+                    <h3>Charity Campaign 'Paper Bird' AR Postcards</h3>
+                    <p>"Living" postcards for a charity campaign. A crane with enormous wings appears in AR, symbolizing protection.</p>
+                    <button class="case-link">View case →</button>
+                </div>
+            </div>
+            <div class="case-card" data-case="impress" data-tags="ar,3d" onclick="openCaseModal('impress')">
+                <div class="case-image">
+                    <img src="https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1832e7681-7ce4-4843-ab9f-27ae7a71ddf6.png" alt="2Impress Perfume">
+                    <div class="case-tags">
+                        <span class="case-tag">AR</span>
+                        <span class="case-tag">3D</span>
+                    </div>
+                </div>
+                <div class="case-content">
+                    <h3>First 'Living' Perfume Bottle: 2Impress</h3>
+                    <p>A new fragrance with a space aroma. When scanning the QR code, an astronaut appears in AR and tells about the Space fragrance.</p>
+                    <button class="case-link">View case →</button>
+                </div>
+            </div>
+            <div class="case-card" data-case="map" data-tags="ar" onclick="openCaseModal('map')">
+                <div class="case-image">
+                    <img src="https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1c24179c5-e70d-94af-8cea-c2da8a9c5b57.png" alt="Regional Economic Map">
+                    <div class="case-tags">
+                        <span class="case-tag">AR</span>
+                    </div>
+                </div>
+                <div class="case-content">
+                    <h3>Regional Economic AR Map</h3>
+                    <p>An interactive map with AR elements presented the region's economic landscape in a new way.</p>
+                    <button class="case-link">View case →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="clients">
+        <h3 class="clients-title">Join Our Clients</h3>
+        <p class="clients-subtitle">Trusted by leading organizations worldwide</p>
+        <div class="clients-track">
+            <span class="client-logo">TechCorp</span>
+            <span class="client-logo">GlobalMedia</span>
+            <span class="client-logo">InnovateLab</span>
+            <span class="client-logo">EnergyPlus</span>
+            <span class="client-logo">DataFlow</span>
+            <span class="client-logo">SecureNet</span>
+            <span class="client-logo">CloudBase</span>
+            <span class="client-logo">DevStudio</span>
+            <span class="client-logo">TechCorp</span>
+            <span class="client-logo">GlobalMedia</span>
+            <span class="client-logo">InnovateLab</span>
+            <span class="client-logo">EnergyPlus</span>
+            <span class="client-logo">DataFlow</span>
+            <span class="client-logo">SecureNet</span>
+            <span class="client-logo">CloudBase</span>
+            <span class="client-logo">DevStudio</span>
+        </div>
+    </section>
+
+    <section class="contact" id="contacts">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Let's Create <span>Something Amazing</span></h2>
+                <p>Ready to take your business to the next level? Get in touch with us to discuss your project.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-item-icon"></div>
+                        <div class="contact-item-text">
+                            <h4>Email</h4>
+                            <p>hello@lumina.digital</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"></div>
+                        <div class="contact-item-text">
+                            <h4>Phone</h4>
+                            <p>+1 (234) 567-890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div class="contact-item-text">
+                            <h4>Address</h4>
+                            <p>123 Innovation Drive, Tech District<br>San Francisco, CA 94105</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="+1 (234) 567-890">
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="agree1" checked>
+                    <label for="agree1">I agree to the <a href="#">processing of my personal data</a></label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="agree2">
+                    <label for="agree2">I agree to receive <a href="#">marketing and informational newsletters</a></label>
+                </div>
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">LUMINA</div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#values">Values</a>
+                <a href="#cases">Cases</a>
+                <a href="#contacts">Contacts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 LUMINA Digital Lab. All rights reserved.</p>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-image" id="modalImageWrap" style="display: none;">
+                <img src="" alt="" id="modalImg">
+            </div>
+            <div class="modal-header">
+                <span class="modal-tag" id="modalTag"></span>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Values fan animation
+        let mm = gsap.matchMedia();
+
+        mm.add("(min-width: 1024px)", () => {
+            let cards = ["#valueCard1", "#valueCard2", "#valueCard3", "#valueCard4"];
+            let targets = [
+                { x: -360, y: 10, rotate: -9 },
+                { x: -120, y: -15, rotate: -3 },
+                { x: 120, y: -5, rotate: 3 },
+                { x: 360, y: 20, rotate: 9 }
+            ];
+            
+            let tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#values",
+                    start: "top top",
+                    end: "+=200%",
+                    pin: true,
+                    scrub: 1.2
+                }
+            });
+            
+            tl.to("#valuesTitle", { opacity: 0, y: -60, duration: 1 }, 0);
+            
+            cards.forEach((card, i) => {
+                tl.fromTo(card, 
+                    { y: window.innerHeight + 250, opacity: 0 },
+                    { y: targets[i].y, x: targets[i].x, rotate: targets[i].rotate, opacity: 1, duration: 1, ease: "power2.out" },
+                    0
+                );
+            });
+        });
+
+        mm.add("(max-width: 1023px)", () => {
+            let cards = ["#valueCard1", "#valueCard2", "#valueCard3", "#valueCard4"];
+            
+            let tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#values",
+                    start: "top top",
+                    end: "+=200%",
+                    pin: true,
+                    scrub: 1.2
+                }
+            });
+            
+            tl.to("#valuesTitle", { opacity: 0, y: -60, duration: 1 }, 0);
+            
+            cards.forEach((card, i) => {
+                tl.fromTo(card,
+                    { y: window.innerHeight + 250, opacity: 0 },
+                    { y: (i * 15) - 30, x: 0, rotate: 0, opacity: 1, duration: 1, ease: "power2.out" },
+                    i * 0.5
+                );
+            });
+        });
+
+        // Filter buttons - FIXED
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.case-card').forEach(card => {
+                    const tags = card.dataset.tags || '';
+                    if (filter === 'all' || tags.includes(filter)) {
+                        card.style.display = 'block';
+                        // Re-trigger animation
+                        gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal data
+        const serviceData = {
+            '3d': {
+                tag: '3D Modeling',
+                title: '3D Modeling & Animation',
+                body: `<p>Our 3D modeling service brings your ideas to life with stunning visual fidelity. We create detailed three-dimensional models that can be used for product visualization, architectural walkthroughs, and interactive experiences.</p>
+                <p><strong>What we offer:</strong></p>
+                <ul>
+                    <li>High-poly and low-poly 3D models</li>
+                    <li>Photorealistic texturing and materials</li>
+                    <li>Character and object animation</li>
+                    <li>Virtual and augmented reality assets</li>
+                    <li>3D printing preparation</li>
+                </ul>
+                <p>From detailed prototypes to virtual tours, our 3D solutions help you communicate complex ideas in an intuitive and captivating format.</p>`
+            },
+            'ar': {
+                tag: 'Augmented Reality',
+                title: 'Augmented Reality Solutions',
+                body: `<p>AR and VR technologies create a new world around the client. We develop immersive experiences that blend digital content with the physical world, creating interactive layers for real-time engagement.</p>
+                <p><strong>Our AR capabilities:</strong></p>
+                <ul>
+                    <li>Marker-based and markerless AR</li>
+                    <li>WebAR experiences (no app required)</li>
+                    <li>AR filters for social media</li>
+                    <li>Interactive product visualization</li>
+                    <li>Location-based AR experiences</li>
+                </ul>
+                <p>Objects gain an interactive layer that transforms how users interact with your brand, products, and content.</p>`
+            },
+            'cgi': {
+                tag: 'CGI & VFX',
+                title: 'CGI & VFX Video Production',
+                body: `<p>Computer graphics blend reality and fantasy, leaving a vivid impression. Our CGI and VFX team creates stunning visual effects that elevate your brand storytelling to cinematic levels.</p>
+                <p><strong>Services include:</strong></p>
+                <ul>
+                    <li>Product visualization and animation</li>
+                    <li>Visual effects for video content</li>
+                    <li>Motion graphics and title sequences</li>
+                    <li>Virtual environments and sets</li>
+                    <li>Compositing and color grading</li>
+                </ul>
+                <p>One of the most effective tools for product presentation, our CGI work helps you showcase your offerings in ways that were previously impossible.</p>`
+            },
+            'ai': {
+                tag: 'Artificial Intelligence',
+                title: 'AI-Powered Digital Solutions',
+                body: `<p>AI in comprehensive digital solutions creates engaging scenarios that adapt to user actions and provide useful information. We integrate cutting-edge artificial intelligence into your digital ecosystem.</p>
+                <p><strong>AI solutions we provide:</strong></p>
+                <ul>
+                    <li>Chatbots and virtual assistants</li>
+                    <li>Personalized content recommendation</li>
+                    <li>Computer vision and image recognition</li>
+                    <li>Natural language processing</li>
+                    <li>Predictive analytics and insights</li>
+                </ul>
+                <p>Our AI implementations create dynamic, intelligent experiences that learn and adapt, providing real value to your users while driving business outcomes.</p>`
+            }
+        };
+
+        const caseData = {
+            'summit': {
+                image: 'https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/118a890e0-45df-49f9-bb32-8ab8ad439cb0.png',
+                tag: 'AR App',
+                title: 'Global Summit: My Focus AR App',
+                body: `<p>First introduced at the Global Economic Forum 2025, this innovative AR app transformed how guests navigate large-scale events.</p>
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Interactive venue map with AR overlays</li>
+                    <li>Topic-based booth filtering</li>
+                    <li>Personalized visit plan creation</li>
+                    <li>Real-time schedule updates</li>
+                    <li>Networking opportunity suggestions</li>
+                </ul>
+                <p>Guests could quickly select booths by topic and create their own visit plan, making the most of their time at the forum. The app reduced navigation time by 40% and increased booth visits by 65%.</p>`
+            },
+            'urban': {
+                image: 'https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/18235df27-865f-4953-b199-239e67de61f6.png',
+                tag: 'AR + CGI',
+                title: 'URBAN Magazine Interactive Cover',
+                body: `<p>A unique solution for a magazine cover that bridges print and digital media. Readers can "bring it to life" with their smartphones using our custom AR technology.</p>
+                <p><strong>Project Highlights:</strong></p>
+                <ul>
+                    <li>Custom AR trigger recognition system</li>
+                    <li>3D animated content overlay</li>
+                    <li>Seamless print-to-digital transition</li>
+                    <li>Cross-platform compatibility</li>
+                    <li>Analytics and engagement tracking</li>
+                </ul>
+                <p>The interactive cover increased reader engagement by 300% and became a viral marketing success, with over 50,000 scans in the first week of publication.</p>`
+            },
+            'regions': {
+                image: 'https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1733dcb26-f1b0-464d-9d77-cd561328c002.png',
+                tag: 'AR + WEB',
+                title: "Limited Edition 'Global Regions' Collection",
+                body: `<p>A unique line of souvenirs created in collaboration with leading manufacturers, synonymous with craftsmanship and cultural heritage.</p>
+                <p><strong>Collection Features:</strong></p>
+                <ul>
+                    <li>AR-enabled product tags</li>
+                    <li>Interactive storytelling about each region</li>
+                    <li>3D cultural artifact visualization</li>
+                    <li>Web-based AR experience</li>
+                    <li>Collector's digital certificate</li>
+                </ul>
+                <p>Each item in the collection tells a story through augmented reality, connecting buyers with the cultural heritage and craftsmanship behind each piece.</p>`
+            },
+            'bird': {
+                image: 'https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1464b02c7-7533-46d3-b3a1-9c36f9794d39.png',
+                tag: 'AR + 3D',
+                title: "Charity Campaign 'Paper Bird' AR Postcards",
+                body: `<p>"Living" postcards for a charity campaign that brought hope and awareness to life. A crane with enormous wings appears in AR, symbolizing protection and freedom.</p>
+                <p><strong>Campaign Impact:</strong></p>
+                <ul>
+                    <li>Beautiful 3D crane animation</li>
+                    <li>Emotional storytelling through AR</li>
+                    <li>Shareable social media content</li>
+                    <li>Donation integration</li>
+                    <li>Educational content about conservation</li>
+                </ul>
+                <p>The campaign raised awareness for bird conservation while collecting donations. The AR postcards were shared over 100,000 times on social media, significantly amplifying the charity's message.</p>`
+            },
+            'impress': {
+                image: 'https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1832e7681-7ce4-4843-ab9f-27ae7a71ddf6.png',
+                tag: 'AR + 3D',
+                title: "First 'Living' Perfume Bottle: 2Impress",
+                body: `<p>A new fragrance with a space aroma that pushes the boundaries of product presentation. When scanning the QR code, an astronaut appears in AR and tells about the Space fragrance.</p>
+                <p><strong>Innovative Features:</strong></p>
+                <ul>
+                    <li>QR-triggered AR experience</li>
+                    <li>3D astronaut character animation</li>
+                    <li>Immersive space environment</li>
+                    <li>Sensory storytelling</li>
+                    <li>Premium brand experience</li>
+                </ul>
+                <p>The "living" bottle concept created buzz in the luxury fragrance market, with the AR experience being featured in multiple design and marketing publications worldwide.</p>`
+            },
+            'map': {
+                image: 'https://image.qwenlm.ai/public_source/7a24f628-ba77-4ebc-bcb3-a669fa574a82/1c24179c5-e70d-94af-8cea-c2da8a9c5b57.png',
+                tag: 'AR',
+                title: 'Regional Economic AR Map',
+                body: `<p>An interactive map with AR elements that presented the region's economic landscape in a completely new way, making complex data accessible and engaging.</p>
+                <p><strong>Map Capabilities:</strong></p>
+                <ul>
+                    <li>3D terrain visualization</li>
+                    <li>Real-time economic data overlay</li>
+                    <li>Industry sector highlighting</li>
+                    <li>Investment opportunity markers</li>
+                    <li>Historical growth animation</li>
+                </ul>
+                <p>The AR map was used at regional development conferences and by government agencies to present economic data to stakeholders in an intuitive, visually compelling format.</p>`
+            }
+        };
+
+        const valueData = {
+            'synergy': {
+                image: 'https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/1f13ecf5a-7dad-431b-a99f-dd4fd7901acc.png',
+                tag: 'Core Value',
+                title: 'Synergy',
+                body: `<p>We believe in the power of combining different disciplines to create something greater than the sum of its parts.</p>
+                <p>Our approach balances cutting-edge technology, bold ideas, creative vision, and strategic marketing to deliver solutions that truly resonate with audiences and drive measurable results.</p>`
+            },
+            'transparency': {
+                image: 'https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/166d62e67-3183-4629-b5a5-11051543f75d.png',
+                tag: 'Core Value',
+                title: 'Transparency',
+                body: `<p>Open and honest dialogue forms the foundation of every partnership we build.</p>
+                <p>We maintain clear communication throughout every project, ensuring our partners are informed, involved, and confident in the decisions we make together. Trust is earned through consistency and clarity.</p>`
+            },
+            'art': {
+                image: 'https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/1d6317e23-eb99-4930-a3ab-e5f75982a1ff.png',
+                tag: 'Core Value',
+                title: 'Art in Everything',
+                body: `<p>Creative freedom is at the heart of our process. We believe that even the most technical solutions should have an aesthetic soul.</p>
+                <p>Our team constantly seeks harmonious, beautiful solutions that elevate brands and create emotional connections with audiences, turning functional projects into memorable experiences.</p>`
+            },
+            'innovations': {
+                image: 'https://image.qwenlm.ai/public_source/31174134-b1f3-4ed6-bdd3-71684ee3a2d9/100cb0fbc-7f90-4362-b5ea-6544608e0cfd.png',
+                tag: 'Core Value',
+                title: 'Innovations',
+                body: `<p>We never stop exploring. The digital landscape evolves rapidly, and we stay at the forefront by continuously researching new technologies and unconventional approaches.</p>
+                <p>From emerging AR/VR platforms to AI-driven experiences, we push boundaries to deliver solutions that not only meet today's needs but anticipate tomorrow's opportunities.</p>`
+            }
+        };
+
+        function openModal(service) {
+            const data = serviceData[service];
+            if (!data) return;
+            
+            document.getElementById('modalImageWrap').style.display = 'none';
+            document.getElementById('modalTag').textContent = data.tag;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').innerHTML = data.body;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openCaseModal(caseId) {
+            const data = caseData[caseId];
+            if (!data) return;
+            
+            if (data.image) {
+                document.getElementById('modalImg').src = data.image;
+                document.getElementById('modalImageWrap').style.display = 'block';
+            } else {
+                document.getElementById('modalImageWrap').style.display = 'none';
+            }
+            
+            document.getElementById('modalTag').textContent = data.tag;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').innerHTML = data.body;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openValueModal(valueId) {
+            const data = valueData[valueId];
+            if (!data) return;
+            
+            if (data.image) {
+                document.getElementById('modalImg').src = data.image;
+                document.getElementById('modalImageWrap').style.display = 'block';
+            } else {
+                document.getElementById('modalImageWrap').style.display = 'none';
+            }
+            
+            document.getElementById('modalTag').textContent = data.tag;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').innerHTML = data.body;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
